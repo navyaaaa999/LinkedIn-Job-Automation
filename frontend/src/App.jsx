@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "./App.css";
 
+const API_URL = "https://linkedin-job-automation-backend-zze0.onrender.com";
+
 function App() {
   const [keyword, setKeyword] = useState("Java Developer");
   const [jobType, setJobType] = useState("Contract");
@@ -10,7 +12,7 @@ function App() {
   const [linkedinConnected, setLinkedinConnected] = useState(false);
 
   const connectLinkedIn = async () => {
-    const response = await fetch("http://localhost:5000/login-linkedin", {
+    const response = await fetch(`${API_URL}/login-linkedin`, {
       method: "POST",
     });
 
@@ -29,7 +31,7 @@ function App() {
     }
 
     const response = await fetch(
-      `http://localhost:5000/jobs?keyword=${keyword}&type=${jobType}`
+      `${API_URL}/jobs?keyword=${keyword}&type=${jobType}`
     );
 
     const data = await response.json();
@@ -37,12 +39,14 @@ function App() {
   };
 
   const uploadResume = async (file) => {
+    if (!file) return;
+
     setResume(file);
 
     const formData = new FormData();
     formData.append("resume", file);
 
-    const response = await fetch("http://localhost:5000/upload-resume", {
+    const response = await fetch(`${API_URL}/upload-resume`, {
       method: "POST",
       body: formData,
     });
@@ -52,7 +56,7 @@ function App() {
   };
 
   const openGmail = async (job) => {
-    const response = await fetch("http://localhost:5000/generate-email", {
+    const response = await fetch(`${API_URL}/generate-email`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -83,7 +87,8 @@ function App() {
           <h1>LinkedIn Job Email Automation Demo</h1>
           <p className="subtitle">
             Full-stack demo using React and Express to connect LinkedIn demo,
-            search recent jobs, upload resume, generate email, and open Gmail compose.
+            search recent jobs, upload resume, generate email, and open Gmail
+            compose.
           </p>
         </section>
 
@@ -146,22 +151,33 @@ function App() {
           jobs.map((job) => (
             <section className="job-card" key={job.id}>
               <h3>{job.title}</h3>
-              <p><b>Company:</b> {job.company}</p>
-              <p><b>Type:</b> {job.type}</p>
-              <p><b>Posted:</b> {job.posted}</p>
-              <p><b>Recruiter:</b> {job.recruiter}</p>
-              <p><b>Email:</b> {job.email}</p>
+              <p>
+                <b>Company:</b> {job.company}
+              </p>
+              <p>
+                <b>Type:</b> {job.type}
+              </p>
+              <p>
+                <b>Posted:</b> {job.posted}
+              </p>
+              <p>
+                <b>Recruiter:</b> {job.recruiter}
+              </p>
+              <p>
+                <b>Email:</b> {job.email}
+              </p>
 
               <div className="email-preview">
                 <h4>Email Preview</h4>
                 <p>Dear {job.recruiter},</p>
                 <p>
                   I would like to apply for the {job.title} position at{" "}
-                  {job.company}. My skills include HTML, CSS, JavaScript,
-                  React JS, Node.js, Express.js and API integration.
+                  {job.company}. My skills include HTML, CSS, JavaScript, React
+                  JS, Node.js, Express.js and API integration.
                 </p>
                 <p>
-                  Note: Please attach the uploaded resume in Gmail before sending.
+                  Note: Please attach the uploaded resume in Gmail before
+                  sending.
                 </p>
                 <p>Regards, Navya Eruventy</p>
               </div>
