@@ -1,0 +1,152 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef3f8;
+  color: #1f2937;
+}
+
+.navbar {
+  background: #0a66c2;
+  color: white;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-text {
+  font-size: 15px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 25px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  color: #0a66c2;
+  font-size: 44px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #555;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card,
+.job-card,
+.note {
+  background: white;
+  padding: 28px;
+  margin: 22px 0;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.card h2,
+.note h2,
+.results-title {
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  margin-top: 20px;
+  background: #0a66c2;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #004182;
+}
+
+.search-button {
+  display: block;
+  margin: 25px auto 0;
+}
+
+.job-card {
+  border-left: 6px solid #0a66c2;
+  text-align: center;
+}
+
+.job-card h3 {
+  color: #0a66c2;
+  font-size: 24px;
+}
+
+.email-preview {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.email-preview h4 {
+  margin-top: 0;
+  color: #0a66c2;
+}
+
+.resume-name {
+  color: green;
+  margin-top: 10px;
+}
+
+.no-results {
+  text-align: center;
+  font-size: 18px;
+  color: #dc2626;
+}
+
+.note ul {
+  max-width: 450px;
+  margin: 0 auto;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #0a66c2;
+  color: white;
+  margin-top: 30px;
+}
